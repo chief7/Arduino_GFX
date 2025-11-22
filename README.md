@@ -449,10 +449,22 @@ ESP32LCD8, ESP32LCD16 and ESP32RGBPanel only supported by arduino-esp32 v2.x and
 
 ### Canvas Class [[Wiki](https://github.com/moononournation/Arduino_GFX/wiki/Canvas-Class)]
 
-- Arduino_Canvas (16-bit pixel)
-- Arduino_Canvas_3bit (1/4 memory space of 16-bit pixel)
-- Arduino_Canvas_Indexed (half memory space of 16-bit pixel)
-- Arduino_Canvas_Mono (1/16 memory space of 16-bit pixel)
+Canvas classes provide framebuffer functionality for fast, flicker-free graphics rendering. Drawing operations write to memory, then `flush()` transfers the complete frame to the display.
+
+**Canvas Types:**
+- **Arduino_Canvas** - Full 16-bit RGB565 color (2 bytes per pixel)
+- **Arduino_Canvas_Indexed** - Indexed color with palette (1 byte per pixel + palette)
+- **Arduino_Canvas_3bit** - 3-bit color, 1/4 memory of 16-bit (8 colors)
+- **Arduino_Canvas_Mono** - Monochrome, 1/16 memory of 16-bit (2 colors, for OLED displays)
+
+**Key Concepts:**
+- Draw to framebuffer → Call `flush()` → Display updates
+- **Advantages**: Faster complex scenes, eliminates tearing, enables animations
+- **Trade-off**: Requires RAM for framebuffer (width × height × bytes per pixel)
+
+**📖 Documentation:**
+- **[FRAMEBUFFER_ARCHITECTURE.md](FRAMEBUFFER_ARCHITECTURE.md)** - Comprehensive guide explaining how data flows from framebuffer to display, when to use Canvas vs. direct rendering, and detailed examples
+- [Canvas README](src/canvas/readme.md) - Canvas-specific details and usage
 
 </details>
 
